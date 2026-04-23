@@ -1,0 +1,81 @@
+; PlatformIO Project Configuration File
+;
+; Выбор окружения: платформа_дисплей
+; Пример: arduino_ssd1306, esp32_lcd, pico_serial
+;
+; PLATFORM и DISPLAY_DEVICE передаются через build_flags автоматически.
+; INPUT_DEVICE можно переопределить добавив -DINPUT_DEVICE=INPUT_ENCODER.
+
+; ── Общие библиотеки ─────────────────────────────────────────
+[libs_ssd1306]
+lib_deps = olikraus/U8g2 @ ^2.35.19
+
+[libs_lcd]
+lib_deps = marcoschwartz/LiquidCrystal_I2C @ ^1.1.4
+
+; ── Arduino Uno/Nano ─────────────────────────────────────────
+[env:arduino_serial]
+platform = atmelavr
+board = uno
+framework = arduino
+build_flags = -DPLATFORM=PLATFORM_ARDUINO -DDISPLAY_DEVICE=DISPLAY_SERIAL
+
+[env:arduino_ssd1306]
+platform = atmelavr
+board = uno
+framework = arduino
+lib_deps = ${libs_ssd1306.lib_deps}
+build_flags = -DPLATFORM=PLATFORM_ARDUINO -DDISPLAY_DEVICE=DISPLAY_SSD1306
+
+[env:arduino_lcd]
+platform = atmelavr
+board = uno
+framework = arduino
+lib_deps = ${libs_lcd.lib_deps}
+build_flags = -DPLATFORM=PLATFORM_ARDUINO -DDISPLAY_DEVICE=DISPLAY_LCD
+
+; ── ESP32 ────────────────────────────────────────────────────
+[env:esp32_serial]
+platform = espressif32
+board = esp32dev
+framework = arduino
+build_flags = -DPLATFORM=PLATFORM_ESP32 -DDISPLAY_DEVICE=DISPLAY_SERIAL
+
+[env:esp32_ssd1306]
+platform = espressif32
+board = esp32dev
+framework = arduino
+lib_deps = ${libs_ssd1306.lib_deps}
+build_flags = -DPLATFORM=PLATFORM_ESP32 -DDISPLAY_DEVICE=DISPLAY_SSD1306
+
+[env:esp32_lcd]
+platform = espressif32
+board = esp32dev
+framework = arduino
+lib_deps = ${libs_lcd.lib_deps}
+build_flags = -DPLATFORM=PLATFORM_ESP32 -DDISPLAY_DEVICE=DISPLAY_LCD
+
+; ── Raspberry Pi Pico ────────────────────────────────────────
+[env:pico_serial]
+platform = file://C:/Users/EsVasek/.platformio/platforms/raspberrypi
+board = pico
+framework = arduino
+board_build.core = earlephilhower
+build_flags = -DPLATFORM=PLATFORM_PICO -DDISPLAY_DEVICE=DISPLAY_SERIAL
+
+[env:pico_ssd1306]
+platform = file://C:/Users/EsVasek/.platformio/platforms/raspberrypi
+board = pico
+framework = arduino
+board_build.core = earlephilhower
+lib_deps = ${libs_ssd1306.lib_deps}
+build_flags = -DPLATFORM=PLATFORM_PICO -DDISPLAY_DEVICE=DISPLAY_SSD1306
+
+[env:pico_lcd]
+platform = file://C:/Users/EsVasek/.platformio/platforms/raspberrypi
+board = pico
+framework = arduino
+board_build.core = earlephilhower
+lib_deps = ${libs_lcd.lib_deps}
+build_flags = -DPLATFORM=PLATFORM_PICO -DDISPLAY_DEVICE=DISPLAY_LCD
+
