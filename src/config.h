@@ -1,13 +1,14 @@
 #pragma once
 
-// ── Числовые ID платформ ────────────────────────
+// ── Числовые ID платформ (не трогать) ────────────────────────
 #define PLATFORM_ARDUINO  1
 #define PLATFORM_ESP32    2
 #define PLATFORM_PICO     3
 
-// ── Числовые ID устройств ───────────────────────
+// ── Числовые ID устройств (не трогать) ───────────────────────
 #define INPUT_JOYSTICK  1
 #define INPUT_ENCODER   2
+#define INPUT_SERIAL    3
 
 #define DISPLAY_SERIAL  1
 #define DISPLAY_SSD1306 2
@@ -53,8 +54,8 @@
     #define ENC_S2   19
     #define ENC_KEY  23
     #define J_SW     23
-    #define J_VRX    35
-    #define J_VRY    34
+    #define J_VRX    34
+    #define J_VRY    35
     #define I2C_SDA  21
     #define I2C_SCL  22
     #define ADC_MAX  4095
